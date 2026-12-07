@@ -1,0 +1,69 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+Delete Equipment | Toolo
+{% endblock %}
+
+{% block admin_content %}
+
+<section class="delete-equipment-section">
+
+    <div class="container">
+
+        <div class="delete-card">
+
+            <div class="delete-icon">
+
+                <i class="bi bi-trash3"></i>
+
+            </div>
+
+            <span>
+                DELETE EQUIPMENT
+            </span>
+
+            <h1>
+                Delete {{ equipment.name }}?
+            </h1>
+
+            <p>
+                Are you sure you want to delete this equipment?
+                This action cannot be undone.
+            </p>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="delete-actions">
+
+                    <a
+                        href="{% url 'admin_equipment' %}"
+                        class="form-cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="confirm-delete-btn">
+
+                        <i class="bi bi-trash"></i>
+
+                        Delete Equipment
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

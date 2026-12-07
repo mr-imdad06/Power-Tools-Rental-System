@@ -1,0 +1,214 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+Admin Messages | Toolo
+{% endblock %}
+
+{% block admin_content %}
+
+<section class="admin-bookings-section">
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+            <!-- MAIN CONTENT -->
+
+            <div class="col-12">
+
+                <div class="admin-bookings-content">
+
+                    <!-- HEADER -->
+
+                    <div class="admin-page-header">
+
+                        <div>
+
+                            <span class="admin-label">
+                                CUSTOMER MESSAGES
+                            </span>
+
+                            <h1>
+                                Contact Messages
+                            </h1>
+
+                            <p>
+                                Messages submitted through the Contact page.
+                            </p>
+
+                        </div>
+
+                        <div class="admin-user">
+
+                            <i class="bi bi-person-circle"></i>
+
+                            {{ request.user.username }}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGES TABLE -->
+
+                    <div class="admin-table-card">
+
+                        <div class="admin-table-header">
+
+                            <div>
+
+                                <h3>
+                                    All Messages
+                                </h3>
+
+                                <p>
+                                    View messages sent by customers.
+                                </p>
+
+                            </div>
+
+                            <div class="booking-count">
+
+                                {{ messages_list|length }}
+                                Messages
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="table-responsive">
+
+                            <table class="table admin-booking-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Received</th>
+                                        <th>Action</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                                                        {% for msg in messages_list %}
+
+                                    <tr>
+
+                                        <td>{{ msg.name }}</td>
+
+                                        <td>{{ msg.email }}</td>
+
+                                        <td>{{ msg.subject }}</td>
+
+                                        <td>{{ msg.message|truncatewords:12 }}</td>
+
+                                        <td>{{ msg.created_at|date:"M d, Y" }}</td>
+
+                                        <td>
+
+                                            <button
+                                                type="button"
+                                                class="admin-view-btn"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#messageModal{{ msg.id }}">
+
+                                                View
+
+                                            </button>
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    <!-- FULL MESSAGE MODAL -->
+
+                                    <div
+                                        class="modal fade"
+                                        id="messageModal{{ msg.id }}"
+                                        tabindex="-1">
+
+                                        <div class="modal-dialog modal-dialog-centered">
+
+                                            <div class="modal-content admin-message-modal">
+
+                                                <div class="modal-header">
+
+                                                    <h5 class="modal-title">
+                                                        {{ msg.subject }}
+                                                    </h5>
+
+                                                    <button
+                                                        type="button"
+                                                        class="btn-close"
+                                                        data-bs-dismiss="modal">
+                                                    </button>
+
+                                                </div>
+
+                                                <div class="modal-body">
+
+                                                    <p class="modal-message-meta">
+
+                                                        <strong>{{ msg.name }}</strong>
+                                                        &lt;{{ msg.email }}&gt;
+                                                        &middot;
+                                                        {{ msg.created_at|date:"M d, Y, P" }}
+
+                                                    </p>
+
+                                                    <p class="modal-message-body">
+                                                        {{ msg.message }}
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    {% empty %}
+
+                                    <tr>
+
+                                        <td
+                                            colspan="6"
+                                            class="no-admin-bookings">
+
+                                            No messages yet.
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

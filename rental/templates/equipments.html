@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Equipment | Toolo
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="equipment-header">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="equipment-label">
+                OUR EQUIPMENT
+            </span>
+
+            <h1>
+                Find the Right Tool<br>
+                <span>For Your Job</span>
+            </h1>
+
+            <p>
+                Explore our collection of reliable and professional
+                power tools available for convenient rental.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EQUIPMENT SECTION -->
+
+<section class="equipment-section">
+
+    <div class="container">
+
+        <!-- Search -->
+
+        <form
+            method="GET"
+            class="equipment-search-form">
+
+            <i class="bi bi-search"></i>
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search equipment by name..."
+                value="{{ search_query|default:'' }}"
+                class="equipment-search-input">
+
+            {% if selected_category %}
+
+                <input
+                    type="hidden"
+                    name="category"
+                    value="{{ selected_category }}">
+
+            {% endif %}
+
+            <select
+                name="sort"
+                onchange="this.form.submit()"
+                class="equipment-sort-select">
+
+                <option value="" {% if not sort_option %}selected{% endif %}>
+                    Sort by
+                </option>
+
+                <option value="price_low" {% if sort_option == 'price_low' %}selected{% endif %}>
+                    Price: Low to High
+                </option>
+
+                <option value="price_high" {% if sort_option == 'price_high' %}selected{% endif %}>
+                    Price: High to Low
+                </option>
+
+            </select>
+
+            <button
+                type="submit"
+                class="equipment-search-btn">
+
+                Search
+
+            </button>
+
+        </form>
+
+        <!-- Toolbar -->
+
+        <div class="equipment-toolbar">
+
+            <div>
+
+                <h3>
+                    Available Equipment
+                </h3>
+
+                <p>
+                    Choose from our range of professional tools.
+                </p>
+
+            </div>
+
+            <div class="category-filter">
+
+                
+                <a
+                    href="{% url 'equipments' %}{% if search_query %}?q={{ search_query }}{% endif %}"
+                    class="btn category-btn {% if not selected_category %}active{% endif %}">
+
+                    All Tools
+
+                </a>
+
+                {% for category in categories %}
+
+                <a
+                    href="?category={{ category }}{% if search_query %}&q={{ search_query }}{% endif %}"
+                    class="btn category-btn {% if selected_category == category %}active{% endif %}">
+
+                    {{ category }}
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Equipment Cards -->
+
+        <div class="row g-4">
+
+            {% for equipment in equipments %}
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="equipment-card">
+
+                    <div class="equipment-image">
+
+                        {% if equipment.available %}
+
+                        <span class="availability-badge">
+                            Available
+                        </span>
+
+                        {% else %}
+
+                        <span class="availability-badge unavailable">
+                            Not Available
+                        </span>
+
+                        {% endif %}
+
+
+                        {% if equipment.image %}
+
+                        <img
+                            src="{{ equipment.image.url }}"
+                            alt="{{ equipment.name }}">
+
+                        {% else %}
+
+                        <div class="no-equipment-image">
+
+                            <i class="bi bi-tools"></i>
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="equipment-info">
+
+                        <span class="equipment-category">
+                            {{ equipment.category }}
+                        </span>
+
+                        <h4>
+                            {{ equipment.name }}
+                        </h4>
+
+                        <p>
+                            {{ equipment.description }}
+                        </p>
+
+
+                        <div class="equipment-bottom">
+
+                            <div class="equipment-price">
+
+                                <strong>
+                                    ₹{{ equipment.price_per_day }}
+                                </strong>
+
+                                <span>
+                                    / day
+                                </span>
+
+                            </div>
+
+
+                            <a
+                                href="{% url 'create_booking' equipment.id %}"
+                                class="view-btn">
+                                Book Now
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-equipment">
+
+                    <i class="bi bi-tools"></i>
+
+                    <h4>
+                        No Equipment Available
+                    </h4>
+
+                    <p>
+                        New equipment will be added soon.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="equipment-cta">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div>
+
+                <span>
+                    NEED HELP?
+                </span>
+
+                <h2>
+                    Not sure which tool<br>
+                    is right for your project?
+                </h2>
+
+                <p>
+                    Contact our team and we'll help you
+                    find the right equipment.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <a href="#" class="cta-button">
+
+                    Contact Us
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

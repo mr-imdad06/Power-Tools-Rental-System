@@ -1,0 +1,219 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+Edit Equipment | Toolo
+{% endblock %}
+
+{% block admin_content %}
+
+<section class="equipment-form-section">
+
+    <div class="container">
+
+        <div class="equipment-form-card">
+
+            <div class="form-page-header">
+
+                <span>
+                    EQUIPMENT MANAGEMENT
+                </span>
+
+                <h1>
+                    Edit Equipment
+                </h1>
+
+                <p>
+                    Update the details of this equipment.
+                </p>
+
+            </div>
+
+
+            <form
+                method="post"
+                enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+
+                <div class="row g-4">
+
+
+                    <!-- NAME -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Equipment Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="equipment-form-input"
+                            value="{{ equipment.name }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <input
+                            type="text"
+                            name="category"
+                            class="equipment-form-input"
+                            value="{{ equipment.category }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- PRICE -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Price Per Day
+                        </label>
+
+                        <input
+                            type="number"
+                            name="price_per_day"
+                            class="equipment-form-input"
+                            value="{{ equipment.price_per_day }}"
+                            min="0"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <!-- IMAGE -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Change Image
+                        </label>
+
+                        <input
+                            type="file"
+                            name="image"
+                            class="equipment-form-input"
+                            accept="image/*">
+
+                    </div>
+
+
+                    <!-- CURRENT IMAGE -->
+
+                    {% if equipment.image %}
+
+                    <div class="col-12">
+
+                        <div class="current-equipment-image">
+
+                            <span>
+                                Current Image
+                            </span>
+
+                            <img
+                                src="{{ equipment.image.url }}"
+                                alt="{{ equipment.name }}">
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="col-12">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="equipment-form-input"
+                            rows="5"
+                            required>{{ equipment.description }}</textarea>
+
+                    </div>
+
+
+                    <!-- AVAILABILITY -->
+
+                    <div class="col-12">
+
+                        <div class="availability-checkbox">
+
+                            <input
+                                type="checkbox"
+                                name="available"
+                                id="available"
+                                {% if equipment.available %}
+                                checked
+                                {% endif %}>
+
+                            <label for="available">
+
+                                Equipment is available for rental
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="col-12">
+
+                        <div class="equipment-form-actions">
+
+                            <a
+                                href="{% url 'admin_equipment' %}"
+                                class="form-cancel-btn">
+
+                                Cancel
+
+                            </a>
+
+
+                            <button
+                                type="submit"
+                                class="form-save-btn">
+
+                                <i class="bi bi-check-lg"></i>
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

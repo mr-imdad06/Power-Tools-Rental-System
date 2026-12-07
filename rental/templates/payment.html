@@ -1,0 +1,396 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Payment | Toolo
+{% endblock %}
+
+{% block content %}
+
+<section class="payment-section">
+
+    <div class="container">
+
+        <div class="payment-header text-center">
+
+            <span>
+                SECURE CHECKOUT
+            </span>
+
+            <h1>
+                Complete Your <strong>Payment</strong>
+            </h1>
+
+            <p>
+                Review your booking and select a payment method.
+            </p>
+
+        </div>
+
+
+        <div class="row justify-content-center g-4">
+
+            <!-- BOOKING SUMMARY -->
+
+            <div class="col-lg-5">
+
+                <div class="payment-summary-card">
+
+                    <div class="payment-card-title">
+
+                        <span>
+                            BOOKING SUMMARY
+                        </span>
+
+                        <h3>
+                            {{ booking.equipment.name }}
+                        </h3>
+
+                    </div>
+
+
+                    {% if booking.equipment.image %}
+
+                        <div class="payment-equipment-image">
+
+                            <img
+                                src="{{ booking.equipment.image.url }}"
+                                alt="{{ booking.equipment.name }}">
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="payment-details">
+
+                        <div class="payment-row">
+
+                            <span>
+                                Rental Period
+                            </span>
+
+                            <strong>
+                                {{ booking.start_date }}
+                                →
+                                {{ booking.end_date }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="payment-row">
+
+                            <span>
+                                Rental Days
+                            </span>
+
+                            <strong>
+                                {{ booking.total_days }}
+                                day{{ booking.total_days|pluralize }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="payment-row">
+
+                            <span>
+                                Price Per Day
+                            </span>
+
+                            <strong>
+                                ₹{{ booking.equipment.price_per_day }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="payment-divider"></div>
+
+
+                        <div class="payment-total">
+
+                            <span>
+                                Total Amount
+                            </span>
+
+                            <strong>
+                                ₹{{ booking.total_amount }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT FORM -->
+
+           
+
+            <div class="col-lg-5">
+
+                <div class="payment-form-card">
+
+                    {% if payment_success %}
+
+                        <div class="payment-success">
+
+                            <div class="payment-success-icon">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+
+                            <h2>Successfully Paid</h2>
+
+                            <p>
+                                Your payment of
+                                ₹{{ booking.total_amount }}
+                                via {{ payment_method }}
+                                was completed.
+                            </p>
+
+                            
+                            <a
+                                href="{% url 'my_bookings' %}"
+                                class="btn toolo-primary-btn">
+
+                                View My Bookings
+
+                            </a>
+
+                        </div>
+
+                    {% else %}
+
+                    <span class="payment-form-label">
+                        PAYMENT METHOD
+                    </span>
+
+                    <h2>
+                        Choose Payment Method
+                    </h2>
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <div class="payment-options">
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="UPI"
+                                    onchange="toggleCardFields()"
+                                    required>
+
+                                <div class="payment-option-content">
+
+                                    <i class="bi bi-phone"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            UPI
+                                        </strong>
+
+                                        <small>
+                                            Pay using UPI
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="Card"
+                                    onchange="toggleCardFields()">
+
+                                <div class="payment-option-content">
+
+                                    <i class="bi bi-credit-card"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            Card
+                                        </strong>
+
+                                        <small>
+                                            Credit or Debit Card
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </label>
+
+
+                            <label class="payment-option">
+
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="Cash"
+                                    onchange="toggleCardFields()">
+
+                                <div class="payment-option-content">
+
+                                    <i class="bi bi-cash-stack"></i>
+
+                                    <div>
+
+                                        <strong>
+                                            Cash
+                                        </strong>
+
+                                        <small>
+                                            Pay on delivery
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </label>
+
+                        </div>
+
+                                                <div
+                            id="card-fields"
+                            class="card-fields">
+
+                            <div class="payment-input-group">
+
+                                <label>Card Number</label>
+
+                                <input
+                                    type="text"
+                                    id="card_number"
+                                    name="card_number"
+                                    placeholder="1234 5678 9012 3456"
+                                    maxlength="19"
+                                    class="payment-input">
+
+                            </div>
+
+                            <div class="payment-input-row">
+
+                                <div class="payment-input-group">
+
+                                    <label>Expiry (MM/YY)</label>
+
+                                    <input
+                                        type="text"
+                                        id="card_expiry"
+                                        name="card_expiry"
+                                        placeholder="MM/YY"
+                                        maxlength="5"
+                                        class="payment-input">
+
+                                </div>
+
+                                <div class="payment-input-group">
+
+                                    <label>CVV</label>
+
+                                    <input
+                                        type="password"
+                                        id="card_cvv"
+                                        name="card_cvv"
+                                        placeholder="123"
+                                        maxlength="4"
+                                        class="payment-input">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="payment-btn">
+
+                            Pay ₹{{ booking.total_amount }}
+
+                            <i class="bi bi-lock-fill"></i>
+
+                        </button>
+
+
+                        <div class="payment-security">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            Your payment information is secure.
+
+                        </div>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <script>
+
+        function toggleCardFields() {
+
+            const cardFields = document.getElementById('card-fields');
+
+            const selected = document.querySelector(
+                'input[name="payment_method"]:checked'
+            ).value;
+
+            const cardNumber = document.getElementById('card_number');
+            const cardExpiry = document.getElementById('card_expiry');
+            const cardCvv = document.getElementById('card_cvv');
+
+            if (selected === 'Card') {
+
+                cardFields.classList.add('show');
+
+                cardNumber.required = true;
+                cardExpiry.required = true;
+                cardCvv.required = true;
+
+            } else {
+
+                cardFields.classList.remove('show');
+
+                cardNumber.required = false;
+                cardExpiry.required = false;
+                cardCvv.required = false;
+
+            }
+
+        }
+
+    </script>
+
+{% endblock %}

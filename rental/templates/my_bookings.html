@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Bookings | Toolo
+{% endblock %}
+
+{% block content %}
+
+<section class="my-bookings-section">
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="my-bookings-header">
+
+            <div>
+
+                <span class="booking-label">
+                    MY ACCOUNT
+                </span>
+
+                <h1>
+                    My <span>Bookings</span>
+                </h1>
+
+                <p>
+                    Track and manage your equipment rentals.
+                </p>
+
+            </div>
+
+            <a
+                href="{% url 'equipments' %}"
+                class="browse-equipment-btn">
+
+                <i class="bi bi-tools"></i>
+
+                Browse Equipment
+
+            </a>
+
+        </div>
+
+
+        <!-- BOOKINGS -->
+
+        {% for booking in bookings %}
+
+        <div class="booking-history-card">
+
+            <!-- EQUIPMENT IMAGE -->
+
+            <div class="history-image">
+
+                {% if booking.equipment.image %}
+
+                    <img
+                        src="{{ booking.equipment.image.url }}"
+                        alt="{{ booking.equipment.name }}">
+
+                {% else %}
+
+                    <div class="history-no-image">
+                        <i class="bi bi-tools"></i>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- BOOKING INFORMATION -->
+
+            <div class="history-info">
+
+                <span class="history-category">
+                    {{ booking.equipment.category }}
+                </span>
+
+                <h3>
+                    {{ booking.equipment.name }}
+                </h3>
+
+                <div class="history-details">
+
+                    <div>
+
+                        <small>
+                            Rental Period
+                        </small>
+
+                        <strong>
+                            {{ booking.start_date }}
+                            →
+                            {{ booking.end_date }}
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            Duration
+                        </small>
+
+                        <strong>
+                            {{ booking.total_days }}
+                            day{{ booking.total_days|pluralize }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AMOUNT + STATUS -->
+
+            <div class="history-right">
+
+                <div class="history-amount">
+
+                    <small>
+                        Total Amount
+                    </small>
+
+                    <strong>
+                        ₹{{ booking.total_amount }}
+                    </strong>
+
+                </div>
+
+
+                {% if booking.status == 'Pending' %}
+
+                    <a
+                        href="{% url 'payment' booking.id %}"
+                        class="pay-now-btn">
+
+                        Pay Now
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                     <form
+                        method="POST"
+                        action="{% url 'cancel_booking' booking.id %}"
+                        onsubmit="return confirm('Cancel this booking?');">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="cancel-booking-btn">
+
+                            <i class="bi bi-x-circle"></i>
+
+                            Cancel
+
+                        </button>
+
+                    </form>
+
+
+                {% endif %}
+                
+
+                <div class="booking-status {{ booking.status|lower|cut:' ' }}">
+
+                    {% if booking.status == 'Pending' %}
+
+                        <i class="bi bi-clock-fill"></i>
+
+                    {% elif booking.status == 'On Process' %}
+
+                        <i class="bi bi-truck"></i>
+
+                    {% elif booking.status == 'Delivered' %}
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                    {% endif %}
+
+                    {{ booking.status }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+
+        <!-- NO BOOKINGS -->
+
+        <div class="no-bookings">
+
+            <div class="no-bookings-icon">
+
+                <i class="bi bi-calendar-x"></i>
+
+            </div>
+
+            <h3>
+                No Bookings Yet
+            </h3>
+
+            <p>
+                You haven't rented any equipment yet.
+                Browse our tools and start your first rental.
+            </p>
+
+            <a
+                href="{% url 'equipments' %}"
+                class="booking-submit-btn no-booking-btn">
+
+                Browse Equipment
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

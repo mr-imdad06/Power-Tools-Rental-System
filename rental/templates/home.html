@@ -1,0 +1,606 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home | Toolo
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =====================================================
+                     HERO SECTION
+====================================================== -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-75">
+
+
+            <!-- LEFT SIDE -->
+
+            <div class="col-lg-7">
+
+                <span class="hero-badge">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    POWER TOOLS ON RENT
+                </span>
+
+
+                <h1 class="hero-title">
+
+                    The Right Tool.
+                    <br>
+
+                    <span>For Every Job.</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Get access to professional power tools
+                    without the cost of buying them.
+                    Choose your equipment, book it and
+                    get started on your project.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="{% url 'equipments' %}"
+                        class="btn btn-primary toolo-primary-btn">
+
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+
+                        Browse Equipment
+
+                    </a>
+
+
+                    <a href="#how-it-works"
+                       class="btn toolo-outline-btn">
+
+                        How It Works
+
+                    </a>
+
+                </div>
+
+
+                <!-- SMALL STATS -->
+
+                <div class="hero-stats">
+
+                    <div>
+
+                        <strong>50+</strong>
+
+                        <span>Tools</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>500+</strong>
+
+                        <span>Customers</span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>24/7</strong>
+
+                        <span>Support</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="col-lg-5">
+
+                <div class="hero-tool-card">
+
+                    <div class="tool-card-icon">
+
+                        <i class="bi bi-tools"></i>
+
+                    </div>
+
+
+                    <span>
+                        PROFESSIONAL EQUIPMENT
+                    </span>
+
+
+                    <h3>
+                        Build. Repair.
+                        <br>
+                        Create.
+                    </h3>
+
+
+                    <p>
+                        Quality tools for construction,
+                        maintenance and DIY projects.
+                    </p>
+
+
+                    <div class="tool-card-bottom">
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Well Maintained
+                        </span>
+
+                        <span>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Ready to Rent
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                  WHY CHOOSE TOOLO
+====================================================== -->
+
+<section class="why-section">
+
+    <div class="container">
+
+
+        <div class="section-heading text-center">
+
+            <span>
+                WHY TOOLO
+            </span>
+
+            <h2>
+                Everything You Need To Get The Job Done
+            </h2>
+
+            <p>
+                Simple, reliable and affordable tool rental
+                for professionals and everyday customers.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+
+            <!-- CARD 1 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-grid-fill"></i>
+
+                    </div>
+
+                    <h4>
+                        Wide Selection
+                    </h4>
+
+                    <p>
+                        Choose from a growing collection
+                        of drills, grinders, saws, cutters
+                        and other professional tools.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-wallet2"></i>
+
+                    </div>
+
+                    <h4>
+                        Affordable Rental
+                    </h4>
+
+                    <p>
+                        Rent the tools you need without
+                        spending money on expensive equipment
+                        that you may only use occasionally.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <h4>
+                        Reliable Equipment
+                    </h4>
+
+                    <p>
+                        Our equipment is maintained and
+                        checked so you can focus on your
+                        project with confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                  FEATURED EQUIPMENT
+====================================================== -->
+
+<section class="equipment-section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+            <span>
+                OUR EQUIPMENT
+            </span>
+
+            <h2>
+                Popular Power Tools
+            </h2>
+
+            <p>
+                Professional equipment for your next project.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-3">
+
+
+            <!-- TOOL 1 -->
+
+            {% for equipment in equipments %}
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="equipment-card">
+
+                    <div class="equipment-image">
+
+                        {% if equipment.image %}
+
+                            <img
+                            src="{{ equipment.image.url }}"
+                            alt="{{ equipment.name }}">
+
+                        {% else %}
+
+                            <i class="bi bi-tools"></i>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="equipment-info">
+
+                        <span>
+                            {{ equipment.category }}
+                        </span>
+
+                        <h4>
+                            {{ equipment.name }}
+                        </h4>
+
+                        <p>
+                            {{ equipment.description }}
+                        </p>
+
+
+                        <div class="equipment-price">
+
+                            <strong>
+                                ₹{{ equipment.price_per_day }}
+                            </strong>
+
+                            <span>
+                                / day
+                            </span>
+
+                        </div>
+
+
+                        <a
+                            href="{% url 'create_booking' equipment.id %}"
+                            class="equipment-link">
+
+                            Book Now
+
+                             <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="text-center">
+
+                    <p>
+                        No equipment available at the moment.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a href="{% url 'equipments' %}"
+               class="btn toolo-dark-btn">
+
+                View All Equipment
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    HOW IT WORKS
+====================================================== -->
+
+<section class="how-section"
+         id="how-it-works">
+
+    <div class="container">
+
+
+        <div class="section-heading text-center">
+
+            <span>
+                SIMPLE PROCESS
+            </span>
+
+            <h2>
+                How Toolo Works
+            </h2>
+
+            <p>
+                Renting your equipment takes only a few
+                simple steps.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4 mt-5">
+
+
+            <!-- STEP 1 -->
+
+            <div class="col-lg-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-search"></i>
+
+                    </div>
+
+                    <h4>
+                        Choose Your Tool
+                    </h4>
+
+                    <p>
+                        Browse our equipment collection
+                        and select the tool that matches
+                        your project requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="col-lg-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-calendar-check"></i>
+
+                    </div>
+
+                    <h4>
+                        Book Your Equipment
+                    </h4>
+
+                    <p>
+                        Select your rental period and
+                        submit your booking after logging
+                        into your Toolo account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="col-lg-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-box-seam"></i>
+
+                    </div>
+
+                    <h4>
+                        Get To Work
+                    </h4>
+
+                    <p>
+                        Receive your equipment and start
+                        your project. Track your booking
+                        status through your account.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                     CTA SECTION
+====================================================== -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-box">
+
+            <div class="row align-items-center">
+
+
+                <div class="col-lg-8">
+
+                    <span>
+                        READY TO GET STARTED?
+                    </span>
+
+                    <h2>
+                        Rent The Tools.
+                        <br>
+                        Build Your Ideas.
+                    </h2>
+
+                    <p>
+                        Find the right equipment for your
+                        next project today.
+                    </p>
+
+                </div>
+
+
+                <div class="col-lg-4 text-lg-end">
+
+                    <a href="{% url 'equipments' %}">
+
+                        Browse Equipment
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

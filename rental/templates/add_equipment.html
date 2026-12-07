@@ -1,0 +1,196 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+Add Equipment | Toolo
+{% endblock %}
+
+{% block admin_content %}
+
+<section class="equipment-form-section">
+
+    <div class="container">
+
+        <div class="equipment-form-card">
+
+            <div class="form-page-header">
+
+                <span>
+                    EQUIPMENT MANAGEMENT
+                </span>
+
+                <h1>
+                    Add New Equipment
+                </h1>
+
+                <p>
+                    Add a new power tool to the Toolo inventory.
+                </p>
+
+            </div>
+
+
+            <form
+                method="post"
+                enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+
+                <div class="row g-4">
+
+
+                    <!-- NAME -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Equipment Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="equipment-form-input"
+                            placeholder="Example: Cordless Drill"
+                            required>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Category
+                        </label>
+
+                        <input
+                            type="text"
+                            name="category"
+                            class="equipment-form-input"
+                            placeholder="Example: Drills"
+                            required>
+
+                    </div>
+
+
+                    <!-- PRICE -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Price Per Day
+                        </label>
+
+                        <input
+                            type="number"
+                            name="price_per_day"
+                            class="equipment-form-input"
+                            placeholder="Example: 500"
+                            min="0"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <!-- IMAGE -->
+
+                    <div class="col-md-6">
+
+                        <label>
+                            Equipment Image
+                        </label>
+
+                        <input
+                            type="file"
+                            name="image"
+                            class="equipment-form-input"
+                            accept="image/*"
+                            required>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="col-12">
+
+                        <label>
+                            Description
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="equipment-form-input"
+                            rows="5"
+                            placeholder="Describe the equipment..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <!-- AVAILABILITY -->
+
+                    <div class="col-12">
+
+                        <div class="availability-checkbox">
+
+                            <input
+                                type="checkbox"
+                                name="available"
+                                id="available"
+                                checked>
+
+                            <label for="available">
+
+                                Equipment is available for rental
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="col-12">
+
+                        <div class="equipment-form-actions">
+
+                            <a
+                                href="{% url 'admin_equipment' %}"
+                                class="form-cancel-btn">
+
+                                Cancel
+
+                            </a>
+
+
+                            <button
+                                type="submit"
+                                class="form-save-btn">
+
+                                <i class="bi bi-check-lg"></i>
+
+                                Add Equipment
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

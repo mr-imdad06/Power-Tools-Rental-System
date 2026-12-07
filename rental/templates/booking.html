@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Book {{ equipment.name }} | Toolo
+{% endblock %}
+
+{% block content %}
+
+<section class="booking-section">
+
+    <div class="container">
+
+        <div class="booking-header text-center">
+
+            <span class="booking-label">
+                RENT YOUR TOOL
+            </span>
+
+            <h1>
+                Book Your <span>Equipment</span>
+            </h1>
+
+            <p>
+                Select your rental dates to continue with your booking.
+            </p>
+
+        </div>
+
+
+        <div class="row justify-content-center g-4">
+
+            <!-- EQUIPMENT SUMMARY -->
+
+            <div class="col-lg-5">
+
+                <div class="booking-equipment-card">
+
+                    <div class="booking-equipment-image">
+
+                        {% if equipment.image %}
+
+                            <img
+                                src="{{ equipment.image.url }}"
+                                alt="{{ equipment.name }}">
+
+                        {% else %}
+
+                            <div class="booking-no-image">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="booking-equipment-info">
+
+                        <span>
+                            {{ equipment.category }}
+                        </span>
+
+                        <h3>
+                            {{ equipment.name }}
+                        </h3>
+
+                        <p>
+                            {{ equipment.description }}
+                        </p>
+
+                        <div class="booking-price">
+
+                            <strong>
+                                ₹{{ equipment.price_per_day }}
+                            </strong>
+
+                            <small>
+                                / day
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING FORM -->
+
+            <div class="col-lg-6">
+
+                <div class="booking-form-card">
+
+                    <div class="booking-form-heading">
+
+                        <span>
+                            BOOKING DETAILS
+                        </span>
+
+                        <h2>
+                            Select Rental Dates
+                        </h2>
+
+                    </div>
+
+
+                    {% if error %}
+
+                        <div class="alert alert-danger">
+
+                            <i class="bi bi-exclamation-circle-fill"></i>
+
+                            {{ error }}
+
+                        </div>
+
+                    {% endif %}
+
+                    
+
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+                        <div class="mb-4">
+
+                            <label
+                                for="start_date"
+                                class="form-label">
+
+                                Start Date
+
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control booking-input"
+                                id="start_date"
+                                name="start_date"
+                                value="{{ start_date }}"
+                                min="{{ today|date:'Y-m-d' }}"
+                                required>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label
+                                for="end_date"
+                                class="form-label">
+
+                                End Date
+
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control booking-input"
+                                id="end_date"
+                                name="end_date"
+                                value="{{ end_date }}"
+                                required>
+
+                        </div>
+
+
+                        <div class="booking-note">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <p>
+                                Select the dates for which you need
+                                this equipment.
+                            </p>
+
+                        </div>
+
+                        {% if total_days %}
+
+                            <div class="booking-summary">
+
+                                <div class="summary-row">
+
+                                    <span>Rental Duration</span>
+
+                                    <strong>
+                                        {{ total_days }} day{{ total_days|pluralize }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-row">
+
+                                    <span>Price Per Day</span>
+
+                                        <strong>
+                                            ₹{{ equipment.price_per_day }}
+                                        </strong>
+
+                                </div>
+
+
+                                <div class="summary-divider"></div>
+
+
+                                <div class="summary-total">
+
+                                    <span>Total Amount</span>
+
+                                        <strong>
+                                            ₹{{ total_amount }}
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                        {% endif %}
+
+
+                        <button
+                            type="submit"
+                            class="booking-submit-btn">
+
+                            Continue
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,408 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+Admin Bookings | Toolo
+{% endblock %}
+
+{% block admin_content %}
+
+<section class="admin-bookings-section">
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+
+
+            <!-- MAIN CONTENT -->
+
+            <div class="col-12">
+
+                <div class="admin-bookings-content">
+
+                    <!-- HEADER -->
+
+                    <div class="admin-page-header">
+
+                        <div>
+
+                            <span class="admin-label">
+                                BOOKING MANAGEMENT
+                            </span>
+
+                            <h1>
+                                Customer Bookings
+                            </h1>
+
+                            <p>
+                                Manage rentals, payments and
+                                delivery status.
+                            </p>
+
+                        </div>
+
+                        <div class="admin-user">
+
+                            <i class="bi bi-person-circle"></i>
+
+                            {{ request.user.username }}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOOKINGS TABLE -->
+
+                    <div class="admin-table-card">
+
+                        <div class="admin-table-header">
+
+                            <div>
+
+                                <h3>
+                                    All Bookings
+                                </h3>
+
+                                <p>
+                                    View and manage customer rentals.
+                                </p>
+
+                            </div>
+
+                            <div class="booking-count">
+
+                                {{ bookings|length }}
+                                Bookings
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="table-responsive">
+
+                            <table class="table admin-booking-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Booking
+                                        </th>
+
+                                        <th>
+                                            Customer
+                                        </th>
+
+                                        <th>
+                                            Equipment
+                                        </th>
+
+                                        <th>
+                                            Rental Period
+                                        </th>
+
+                                        <th>
+                                            Amount
+                                        </th>
+
+                                        <th>
+                                            Payment
+                                        </th>
+
+                                        <th>
+                                            Delivery Status
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for booking in bookings %}
+
+                                    <tr>
+
+                                        <!-- BOOKING ID -->
+
+                                        <td>
+
+                                            <strong>
+                                                #{{ booking.id }}
+                                            </strong>
+
+                                            <small>
+                                                {{ booking.created_at|date:"d M Y" }}
+                                            </small>
+
+                                        </td>
+
+
+                                        <!-- CUSTOMER -->
+
+                                        <td>
+
+                                            <div class="customer-info">
+
+                                                <div class="customer-avatar">
+
+                                                    <i class="bi bi-person"></i>
+
+                                                </div>
+
+                                                <div>
+
+                                                    <strong>
+                                                        {{ booking.customer.username }}
+                                                    </strong>
+
+                                                    <small>
+                                                        {{ booking.customer.email }}
+                                                    </small>
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <!-- EQUIPMENT -->
+
+                                        <td>
+
+                                            <div class="equipment-admin-info">
+
+                                                {% if booking.equipment.image %}
+
+                                                    <img
+                                                        src="{{ booking.equipment.image.url }}"
+                                                        alt="{{ booking.equipment.name }}">
+
+                                                {% else %}
+
+                                                    <div class="admin-equipment-placeholder">
+
+                                                        <i class="bi bi-tools"></i>
+
+                                                    </div>
+
+                                                {% endif %}
+
+                                                <div>
+
+                                                    <strong>
+                                                        {{ booking.equipment.name }}
+                                                    </strong>
+
+                                                    <small>
+                                                        {{ booking.equipment.category }}
+                                                    </small>
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <!-- RENTAL PERIOD -->
+
+                                        <td>
+
+                                            <div class="rental-period">
+
+                                                <strong>
+                                                    {{ booking.start_date|date:"d M Y" }}
+                                                </strong>
+
+                                                <span>
+                                                    to
+                                                </span>
+
+                                                <strong>
+                                                    {{ booking.end_date|date:"d M Y" }}
+                                                </strong>
+
+                                                <small>
+                                                    {{ booking.total_days }}
+                                                    day{{ booking.total_days|pluralize }}
+                                                </small>
+
+                                            </div>
+
+                                        </td>
+
+
+                                        <!-- AMOUNT -->
+
+                                        <td>
+
+                                            <strong class="admin-amount">
+                                                ₹{{ booking.total_amount }}
+                                            </strong>
+
+                                        </td>
+
+
+                                        <!-- PAYMENT -->
+
+                                        <td>
+
+                                            {% if booking.payment %}
+
+                                                {% if booking.payment.status == 'Paid' %}
+
+                                                    <span class="payment-status paid">
+
+                                                        <i class="bi bi-check-circle-fill"></i>
+
+                                                        Paid
+
+                                                    </span>
+
+                                                    <small class="payment-method">
+
+                                                        {{ booking.payment.payment_method }}
+
+                                                    </small>
+
+                                                {% else %}
+
+                                                    <span class="payment-status pending">
+
+                                                        <i class="bi bi-clock-fill"></i>
+
+                                                        {{ booking.payment.status }}
+
+                                                    </span>
+
+                                                {% endif %}
+
+                                            {% else %}
+
+                                                <span class="payment-status pending">
+
+                                                    <i class="bi bi-exclamation-circle"></i>
+
+                                                    Not Paid
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <!-- DELIVERY STATUS -->
+
+                                        <td>
+
+                                            <form
+                                                method="post"
+                                                class="status-form">
+
+                                                {% csrf_token %}
+
+                                                <input
+                                                    type="hidden"
+                                                    name="booking_id"
+                                                    value="{{ booking.id }}">
+
+
+                                                <select
+                                                    name="status"
+                                                    class="status-select">
+
+                                                    <option
+                                                        value="Pending"
+                                                        {% if booking.status == 'Pending' %}
+                                                        selected
+                                                        {% endif %}>
+                                                        Pending
+                                                    </option>
+
+                                                    <option
+                                                        value="On Process"
+                                                        {% if booking.status == 'On Process' %}
+                                                        selected
+                                                        {% endif %}>
+                                                        On Process
+                                                    </option>
+
+                                                    <option
+                                                        value="Delivered"
+                                                        {% if booking.status == 'Delivered' %}
+                                                        selected
+                                                        {% endif %}>
+                                                        Delivered
+                                                    </option>
+
+                                                </select>
+
+
+                                                <button
+                                                    type="submit"
+                                                    class="status-update-btn">
+
+                                                    <i class="bi bi-check-lg"></i>
+
+                                                    Update
+
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+
+
+                                    {% empty %}
+
+                                    <tr>
+
+                                        <td
+                                            colspan="7"
+                                            class="no-admin-bookings">
+
+                                            <i class="bi bi-calendar-x"></i>
+
+                                            <h4>
+                                                No Bookings Yet
+                                            </h4>
+
+                                            <p>
+                                                Customer bookings will
+                                                appear here.
+                                            </p>
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

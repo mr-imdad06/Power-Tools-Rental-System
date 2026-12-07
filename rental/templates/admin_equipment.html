@@ -1,0 +1,224 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}
+Admin Equipment | Toolo
+{% endblock %}
+
+{% block admin_content %}
+
+<section class="admin-equipment-section">
+
+    <div class="container-fluid">
+
+        <div class="row">
+
+
+            <!-- MAIN CONTENT -->
+
+            <div class="col-12">
+
+                <div class="admin-equipment-content">
+
+
+                    <!-- HEADER -->
+
+                    <div class="admin-page-header">
+
+                        <div>
+
+                            <span class="admin-label">
+                                EQUIPMENT MANAGEMENT
+                            </span>
+
+                            <h1>
+                                Tool Inventory
+                            </h1>
+
+                            <p>
+                                Add and manage the equipment
+                                available for rental.
+                            </p>
+
+                        </div>
+
+
+                        <a
+                            href="{% url 'add_equipment' %}"
+                            class="admin-add-btn">
+
+                            <i class="bi bi-plus-lg"></i>
+
+                            Add Equipment
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- EQUIPMENT GRID -->
+
+                    <div class="row g-4">
+
+                        {% for equipment in equipments %}
+
+                        <div class="col-xl-4 col-md-6">
+
+                            <div class="admin-equipment-card">
+
+
+                                <!-- IMAGE -->
+
+                                <div class="admin-equipment-image">
+
+                                    {% if equipment.image %}
+
+                                        <img
+                                            src="{{ equipment.image.url }}"
+                                            alt="{{ equipment.name }}">
+
+                                    {% else %}
+
+                                        <div class="admin-no-image">
+
+                                            <i class="bi bi-tools"></i>
+
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <!-- AVAILABILITY -->
+
+                                    {% if equipment.available %}
+
+                                        <span class="admin-availability available">
+
+                                            <i class="bi bi-check-circle-fill"></i>
+
+                                            Available
+
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="admin-availability unavailable">
+
+                                            <i class="bi bi-x-circle-fill"></i>
+
+                                            Unavailable
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- DETAILS -->
+
+                                <div class="admin-equipment-details">
+
+                                    <span class="admin-equipment-category">
+                                        {{ equipment.category }}
+                                    </span>
+
+                                    <h3>
+                                        {{ equipment.name }}
+                                    </h3>
+
+                                    <p>
+                                        {{ equipment.description|truncatechars:100 }}
+                                    </p>
+
+
+                                    <div class="admin-equipment-footer">
+
+                                        <div>
+
+                                            <strong>
+                                                ₹{{ equipment.price_per_day }}
+                                            </strong>
+
+                                            <span>
+                                                / day
+                                            </span>
+
+                                        </div>
+
+
+                                        <div class="admin-equipment-actions">
+
+                                            <a
+                                                href="{% url 'edit_equipment' equipment.id %}"
+                                                class="admin-edit-btn">
+
+                                                <i class="bi bi-pencil"></i>
+
+                                            </a>
+
+
+                                            <a
+                                                href="{% url 'delete_equipment' equipment.id %}"
+                                                class="admin-delete-btn">
+
+                                                <i class="bi bi-trash"></i>
+
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        {% empty %}
+
+                        <div class="col-12">
+
+                            <div class="admin-empty-equipment">
+
+                                <i class="bi bi-tools"></i>
+
+                                <h3>
+                                    No Equipment Added
+                                </h3>
+
+                                <p>
+                                    Add your first power tool
+                                    to the inventory.
+                                </p>
+
+                                <a
+                                    href="{% url 'add_equipment' %}"
+                                    class="admin-add-btn">
+
+                                    <i class="bi bi-plus-lg"></i>
+
+                                    Add Equipment
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

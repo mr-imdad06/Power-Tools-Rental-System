@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Contact | Toolo
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+
+    <div class="container text-center">
+
+        <span class="hero-badge">
+            <i class="bi bi-envelope-fill"></i>
+            Get In Touch
+        </span>
+
+        <h1 class="page-hero-title">
+            We're happy to <span>help</span>
+        </h1>
+
+        <p class="page-hero-description mx-auto">
+            Questions about a booking, a tool, or anything else? Send us a message and we'll get back to you as soon as we can.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT CONTENT -->
+<section class="contact-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- INFO CARDS -->
+            <div class="col-lg-4">
+
+                <div class="contact-info-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+
+                    <h4>Our Location</h4>
+
+                    <p>Kerala, India</p>
+
+                </div>
+
+                <div class="contact-info-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+
+                    <h4>Email Us</h4>
+
+                    <p>support@toolo.com</p>
+
+                </div>
+
+                <div class="contact-info-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-telephone"></i>
+                    </div>
+
+                    <h4>Call Us</h4>
+
+                    <p>+91 98765 43210</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+            <div class="col-lg-8">
+
+                <div class="contact-form-card">
+
+                    {% if success %}
+
+                        <div class="contact-success">
+
+                            <i class="bi bi-check-circle-fill"></i>
+
+                            Thanks! Your message has been sent — we'll get back to you soon.
+
+                        </div>
+
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label>Your Name</label>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control contact-input"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label>Your Email</label>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control contact-input"
+                                    required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label>Subject</label>
+
+                                <input
+                                    type="text"
+                                    name="subject"
+                                    class="form-control contact-input"
+                                    required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label>Message</label>
+
+                                <textarea
+                                    name="message"
+                                    rows="5"
+                                    class="form-control contact-input"
+                                    required></textarea>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <button
+                                    type="submit"
+                                    class="btn toolo-primary-btn">
+
+                                    Send Message
+
+                                    <i class="bi bi-send"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
